@@ -21,7 +21,7 @@ export const VirtualGridRow = React.memo(({
 }: VirtualGridRowProps) => {
   
   const alertState = useRowAlert(row?.internal_uid || '');
-  const alertClass = alertState && alertState.status !== 'none' 
+  const alertClass = alertState 
     ? `grid-row-alert alert-${alertState.status}` 
     : '';
 

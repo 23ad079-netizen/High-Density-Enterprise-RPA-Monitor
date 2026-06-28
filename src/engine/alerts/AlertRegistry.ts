@@ -9,7 +9,7 @@ export class AlertRegistry {
   }
 
   public getPriority(id: string): AlertPriority {
-    return this.activeAlerts.get(id) || 0;
+    return (this.activeAlerts.get(id) || 0) as AlertPriority;
   }
 
   public register(id: string, priority: AlertPriority) {
