@@ -1,0 +1,59 @@
+/* Ensure row has position: relative to contain the pseudo-element */
+.grid-row-container {
+  position: relative;
+}
+
+/* Pseudo element for GPU accelerated background animation */
+.grid-row-alert::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  background-color: var(--alert-color, rgba(255, 0, 0, 0.2));
+  will-change: opacity, transform;
+}
+
+@keyframes flashA {
+  0% { opacity: 0; transform: scale(1); }
+  10% { opacity: 1; transform: scale(1.01); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes flashB {
+  0% { opacity: 0; transform: scale(1); }
+  10% { opacity: 1; transform: scale(1.01); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* WARNING */
+.alert-warning-flash-a::before {
+  --alert-color: rgba(239, 68, 68, 0.4); /* Tailwind red-500 */
+  animation: flashA 2s ease-out forwards;
+}
+
+.alert-warning-flash-b::before {
+  --alert-color: rgba(239, 68, 68, 0.4);
+  animation: flashB 2s ease-out forwards;
+}
+
+.alert-warning-active::before {
+  --alert-color: rgba(239, 68, 68, 0.15);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* RECOVERY */
+.alert-recover-flash-a::before {
+  --alert-color: rgba(34, 197, 94, 0.4); /* Tailwind green-500 */
+  animation: flashA 1.5s ease-out forwards;
+}
+
+.alert-recover-flash-b::before {
+  --alert-color: rgba(34, 197, 94, 0.4);
+  animation: flashB 1.5s ease-out forwards;
+}
